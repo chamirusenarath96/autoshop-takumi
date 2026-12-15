@@ -1,4 +1,7 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
+
+// gallery.ts imports the Payload client, which pulls in @payload-config; these tests only cover the pure mapper.
+vi.mock('@/lib/payload', () => ({ getPayload: vi.fn() }))
 import { toGalleryPhotos } from '../gallery'
 
 const media = (over: Record<string, unknown> = {}) => ({
